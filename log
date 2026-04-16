@@ -2,3 +2,37 @@ Thu Apr 16 07:56:01 PM UTC 2026:
  tests:  0|7
 total_score: 0/60
 2c5e377
+Thu Apr 16 08:18:00 PM UTC 2026: 
+ hashmap.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘createMap’:
+hashmap.c:48:5: error: unknown type name ‘hashMap’; did you mean ‘HashMap’?
+   48 |     hashMap * map =(hashMap *)malloc(sizeof(HashMap));
+      |     ^~~~~~~
+      |     HashMap
+hashmap.c:48:21: error: ‘hashMap’ undeclared (first use in this function); did you mean ‘HashMap’?
+   48 |     hashMap * map =(hashMap *)malloc(sizeof(HashMap));
+      |                     ^~~~~~~
+      |                     HashMap
+hashmap.c:48:21: note: each undeclared identifier is reported only once for each function it appears in
+hashmap.c:48:30: error: expected expression before ‘)’ token
+   48 |     hashMap * map =(hashMap *)malloc(sizeof(HashMap));
+      |                              ^
+hashmap.c:49:8: error: request for member ‘buckets’ in something not a structure or union
+   49 |     map->buckets = (Pair **)calloc(capacity, sizeof(Pair *));
+      |        ^~
+hashmap.c:50:8: error: request for member ‘size’ in something not a structure or union
+   50 |     map->size = 0;
+      |        ^~
+hashmap.c:51:8: error: request for member ‘capacity’ in something not a structure or union
+   51 |     map->capacity = capacity;
+      |        ^~
+hashmap.c:52:8: error: request for member ‘current’ in something not a structure or union
+   52 |     map->current = -1;
+      |        ^~
+hashmap.c:54:12: error: returning ‘int *’ from a function with incompatible return type ‘HashMap *’ {aka ‘struct HashMap *’} [-Wincompatible-pointer-types]
+   54 |     return map;
+      |            ^~~
+2168c40
