@@ -96,7 +96,15 @@ Pair * searchMap(HashMap * map,  char * key) {
 // Recuerde actualizar la variable size.
 
 void eraseMap(HashMap * map,  char * key) {    
+    if (map == NULL || key == NULL) return;
 
+        Pair * pair_to_erase = searchMap(map, key);
+
+        if (pair_to_erase != NULL) {
+            pair_to_erase->key = NULL; 
+            map->size--; 
+        }
+    }
 
 }
 
