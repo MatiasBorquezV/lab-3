@@ -123,13 +123,28 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
+    if (map == NULL || map->buckets == NULL) return NULL;
 
-    return NULL;
+    for (long i = 0; i < map->capacity; i++) {
+        if (map->buckets[i] != NULL && map->buckets[i]->key != NULL) {
+            map->current = i; 
+            return map->buckets[i];
+        }
+    }
+    return NULL; 
 }
 
-Pair * nextMap(HashMap * map) {
 
-    return NULL;
+Pair * nextMap(HashMap * map) {
+    if (map == NULL || map->buckets == NULL || map->current == -1) return NULL;
+
+    for (long i = map->current + 1; i < map->capacity; i++) {
+        if (map->buckets[i] != NULL && map->buckets[i]->key != NULL) {
+            map->current = i;
+            return map->buckets[i];
+        }
+    }
+    return NULL; 
 }
 
 
